@@ -84,17 +84,19 @@ _Updated 17:00._
 ## Auto-generated status
 
 <!-- AUTO:BEGIN -->
-_Generated 2026-11-30 23:45:42 by `balatro-data status` (edits inside this block are overwritten). Player runs: 564 (559 finished, 5 live); fuzz seeds, `test-*` agents and replays excluded._
+_Generated 2026-11-30 23:55:46 by `balatro-data status` (edits inside this block are overwritten). Player runs: 568 (561 finished, 7 live); fuzz seeds, `test-*` agents and replays excluded._
 
-### Live runs (5)
+### Live runs (7)
 
 | port | agent | model | seed | stake | phase | ante | round | $ | blind | last action | why | idle |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 7801 | codex-7801-r27 | gpt-6.2-sol | H7LJ7JK7 | 8 | BLIND_SELECT | 1 | 0 | 4 | Small Blind (300) | SELECT_BLIND | Small Blind needs 300; Skip Tag adds no scoring | 8s |
-| 7802 | codex-7802-r37 | gpt-6.2-sol | WQPQVNYA | 8 | BLIND_SELECT | 1 | 0 | 4 | Small Blind (300) | SELECT_BLIND | Small Blind 300 and first shop | 1s |
-| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | BLIND_SELECT | 3 | 7 | -5 | The Mark (6400) | SELECT_BLIND | The Mark 6400 boss, cannot skip | 37s |
-| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | SHOP | 4 | 9 | 20 | Big Blind (13500) | SHOP_REROLL | first reroll of the shop is the cheapest xMult view ($5); 0 xMult with ante 5 Big 37.5k vs ~30k rou… | 6s |
-| 7810 | sonnet-7810-r51 | claude-sonnet-5-5 | 1GE5ITMC | 8 | SHOP | 5 | 12 | 16 | Small Blind (25000) | SHOP_BUY_BOOSTER {"slot":2} | Spectral pack $4: Wraith (rare joker)/Aura/Black Hole chance, only xMult-shaped route in this shop;… | 4s |
+| 7801 | codex-7801-r27 | gpt-6.2-sol | H7LJ7JK7 | 8 | SELECTING_HAND | 4 | 10 | 0 | Small Blind 0/9000 | DISCARD {"card_indices":[4,5,6,7,8]} | Keep kings and ace; draw five toward a higher hand | 3s |
+| 7803 | codex-7803-r47 | gpt-6.2-sol | SRQQY7L2 | 8 | SELECTING_HAND | 3 | 7 | 6 | Small Blind 0/3200 | DISCARD {"card_indices":[1,5,6,7,8]} | Keep paired jacks and nine; draw five for queens and another match | 10s |
+| 7804 | codex-7804-r45 | gpt-6.2-sol | GEKTYK1C | 8 | SHOP | 3 | 7 | 7 | Small Blind (3200) | SHOP_BUY_AND_USE {"slot":1} | Uranus raises Two Pair to 40 chips and 3 mult | 1s |
+| 7805 | codex-7805-r46 | gpt-6.2-sol | 8EF8IRJH | 8 | SELECTING_HAND | 2 | 6 | 7 | The Fish 0/2000 | DISCARD {"card_indices":[1,2,3,5]} | Keep the four-card straight draw; discard duplicate eight and both jacks | 13s |
+| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | ROUND_EVAL | 6 | 10 | 18 | The Wheel (120000) | CASH_OUT | Wheel cleared; Investment +$25 | 8s |
+| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | SELECTING_HAND | 5 | 12 | 13 | Big Blind 0/37500 | PLAY_HAND {"card_indices":[3,4]} | Pair 99 15375 first; 33 + TT in hand finish 37500 | 7s |
+| 7810 | codex-7810-r52 | gpt-6.2-sol | 9IFGATM2 | 8 | SHOP | 3 | 6 | 30 | Small Blind (3200) | SHOP_BUY_BOOSTER {"slot":2} | Buffoon Pack for a scorer that outlasts Greedy and Chad | 9s |
 
 ### Results by model x stake x deck
 
@@ -110,7 +112,8 @@ _Generated 2026-11-30 23:45:42 by `balatro-data status` (edits inside this block
 | claude-haiku-5-5 | 8 | Black | 45 | 0 | 43 | 0 | 2 | 3.27 | 6 |
 | claude-opus-4 | 1 | Black | 1 | 0 | 0 | 0 | 1 | 4.0 | 4 |
 | claude-opus-5-5 | 8 | Black | 267 | 2 | 259 | 0 | 6 | 4.05 | 8 |
-| claude-sonnet-5-5 | 8 | Black | 202 | 2 | 193 | 0 | 7 | 3.67 | 8 |
+| claude-sonnet-5-5 | 8 | Black | 203 | 2 | 194 | 0 | 7 | 3.67 | 8 |
+| gpt-6.2-sol | 8 | Black | 1 | 0 | 0 | 0 | 1 | 1.0 | 1 |
 
 ### Deepest runs
 
@@ -129,9 +132,9 @@ _Generated 2026-11-30 23:45:42 by `balatro-data status` (edits inside this block
 
 ### Data validity
 
-- Player runs: 564 files in manifest; schema_ok 564, schema invalid 0; replay_ok 554, replay failed 1, awaiting replay 3, open/unended 6; quarantined 1; not yet in manifest 0.
-- Player-run replay verdicts by host: headless ok 460 / failed 1; gui (live) ok 142 / failed 1; cross-checked by both 49, disagreeing 0.
-- All files (incl. fuzz + replays): 781; schema_ok 779; replay_ok 560 (headless 460, gui 148); replay failed 1; awaiting replay 211; quarantined 3.
+- Player runs: 568 files in manifest; schema_ok 568, schema invalid 0; replay_ok 556, replay failed 1, awaiting replay 3, open/unended 8; quarantined 1; not yet in manifest 0.
+- Player-run replay verdicts by host: headless ok 462 / failed 1; gui (live) ok 143 / failed 1; cross-checked by both 50, disagreeing 0.
+- All files (incl. fuzz + replays): 786; schema_ok 784; replay_ok 562 (headless 462, gui 149); replay failed 1; awaiting replay 212; quarantined 3.
 
 Quarantined player runs:
 
@@ -150,10 +153,14 @@ Quarantined player runs:
 | port-7807 | 1 | 1 | 3822 |
 | ? | 0 | 0 | 60 |
 | CliSwarm | 0 | 0 | 107 |
-| codex-7801-r27 | 0 | 0 | 1 |
+| codex-7801-r27 | 0 | 0 | 72 |
 | codex-7802-r37 | 0 | 0 | 1 |
-| fable-7806-r45 | 0 | 0 | 61 |
-| fable-7807-r52 | 0 | 0 | 78 |
+| codex-7803-r47 | 0 | 0 | 50 |
+| codex-7804-r45 | 0 | 0 | 56 |
+| codex-7805-r46 | 0 | 0 | 43 |
+| codex-7810-r52 | 0 | 0 | 44 |
+| fable-7806-r45 | 0 | 0 | 86 |
+| fable-7807-r52 | 0 | 0 | 107 |
 | port-7801 | 0 | 0 | 2142 |
 | port-7806 | 0 | 0 | 3460 |
 | port-7808 | 0 | 0 | 1413 |
@@ -167,7 +174,7 @@ Quarantined player runs:
 | port-7816 | 0 | 0 | 1089 |
 | port-7817 | 0 | 0 | 1171 |
 | port-7818 | 0 | 0 | 1092 |
-| sonnet-7810-r51 | 0 | 0 | 106 |
+| sonnet-7810-r51 | 0 | 0 | 116 |
 <!-- AUTO:END -->
 
 ## Orchestrator log
