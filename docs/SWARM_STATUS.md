@@ -84,19 +84,19 @@ _Updated 17:00._
 ## Auto-generated status
 
 <!-- AUTO:BEGIN -->
-_Generated 2026-11-30 23:55:46 by `balatro-data status` (edits inside this block are overwritten). Player runs: 568 (561 finished, 7 live); fuzz seeds, `test-*` agents and replays excluded._
+_Generated 2026-12-01 00:00:46 by `balatro-data status` (edits inside this block are overwritten). Player runs: 569 (562 finished, 7 live); fuzz seeds, `test-*` agents and replays excluded._
 
 ### Live runs (7)
 
 | port | agent | model | seed | stake | phase | ante | round | $ | blind | last action | why | idle |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 7801 | codex-7801-r27 | gpt-6.2-sol | H7LJ7JK7 | 8 | SELECTING_HAND | 4 | 10 | 0 | Small Blind 0/9000 | DISCARD {"card_indices":[4,5,6,7,8]} | Keep kings and ace; draw five toward a higher hand | 3s |
-| 7803 | codex-7803-r47 | gpt-6.2-sol | SRQQY7L2 | 8 | SELECTING_HAND | 3 | 7 | 6 | Small Blind 0/3200 | DISCARD {"card_indices":[1,5,6,7,8]} | Keep paired jacks and nine; draw five for queens and another match | 10s |
-| 7804 | codex-7804-r45 | gpt-6.2-sol | GEKTYK1C | 8 | SHOP | 3 | 7 | 7 | Small Blind (3200) | SHOP_BUY_AND_USE {"slot":1} | Uranus raises Two Pair to 40 chips and 3 mult | 1s |
-| 7805 | codex-7805-r46 | gpt-6.2-sol | 8EF8IRJH | 8 | SELECTING_HAND | 2 | 6 | 7 | The Fish 0/2000 | DISCARD {"card_indices":[1,2,3,5]} | Keep the four-card straight draw; discard duplicate eight and both jacks | 13s |
-| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | ROUND_EVAL | 6 | 10 | 18 | The Wheel (120000) | CASH_OUT | Wheel cleared; Investment +$25 | 8s |
-| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | SELECTING_HAND | 5 | 12 | 13 | Big Blind 0/37500 | PLAY_HAND {"card_indices":[3,4]} | Pair 99 15375 first; 33 + TT in hand finish 37500 | 7s |
-| 7810 | codex-7810-r52 | gpt-6.2-sol | 9IFGATM2 | 8 | SHOP | 3 | 6 | 30 | Small Blind (3200) | SHOP_BUY_BOOSTER {"slot":2} | Buffoon Pack for a scorer that outlasts Greedy and Chad | 9s |
+| 7801 | codex-7801-r27 | gpt-6.2-sol | H7LJ7JK7 | 8 | SELECTING_HAND | 5 | 13 | 2 | Small Blind 0/25000 | DISCARD {"card_indices":[1,4,5,8]} | Keep fives and two faces for a Photograph Full House | 6s |
+| 7803 | codex-7803-r48 | gpt-6.2-sol | 6SNPDQTR | 8 | ROUND_EVAL | 2 | 3 | 2 | The Club (2000) | CASH_OUT | The Club cleared at 802 of 600 | 20s |
+| 7804 | codex-7804-r45 | gpt-6.2-sol | GEKTYK1C | 8 | SHOP | 4 | 10 | 13 | Small Blind (9000) | SHOP_REROLL | Big Blind needs 13500; seek an xMult Joker after leveling Full House | 9s |
+| 7805 | codex-7805-r46 | gpt-6.2-sol | 8EF8IRJH | 8 | SELECTING_HAND | 3 | 7 | 6 | Small Blind 100/3200 | PLAY_HAND {"card_indices":[1,2,3,4,5]} | Ten-high straight scores 5060; 3100 chips remain | 6s |
+| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | BLIND_SELECT | 6 | 10 | 17 | Small Blind (60000) | SKIP_BLIND | round ~36k vs 60k/90k/120k: every path is a few percent; the Ethereal Spectral pack (Ankh/Hex/Soul/… | 16s |
+| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | ROUND_EVAL | 6 | 13 | 13 | The Club (120000) | CASH_OUT | Club cleared | 37s |
+| 7810 | codex-7810-r52 | gpt-6.2-sol | 9IFGATM2 | 8 | PACK_OPENING | 4 | 8 | -18 | The Eye (18000) | SELECT_PACK_CARD {"index":3,"targets":[7,8]} | Death turns two of diamonds into jack of spades | 7s |
 
 ### Results by model x stake x deck
 
@@ -113,7 +113,7 @@ _Generated 2026-11-30 23:55:46 by `balatro-data status` (edits inside this block
 | claude-opus-4 | 1 | Black | 1 | 0 | 0 | 0 | 1 | 4.0 | 4 |
 | claude-opus-5-5 | 8 | Black | 267 | 2 | 259 | 0 | 6 | 4.05 | 8 |
 | claude-sonnet-5-5 | 8 | Black | 203 | 2 | 194 | 0 | 7 | 3.67 | 8 |
-| gpt-6.2-sol | 8 | Black | 1 | 0 | 0 | 0 | 1 | 1.0 | 1 |
+| gpt-6.2-sol | 8 | Black | 2 | 0 | 1 | 0 | 1 | 2.0 | 3 |
 
 ### Deepest runs
 
@@ -132,9 +132,9 @@ _Generated 2026-11-30 23:55:46 by `balatro-data status` (edits inside this block
 
 ### Data validity
 
-- Player runs: 568 files in manifest; schema_ok 568, schema invalid 0; replay_ok 556, replay failed 1, awaiting replay 3, open/unended 8; quarantined 1; not yet in manifest 0.
-- Player-run replay verdicts by host: headless ok 462 / failed 1; gui (live) ok 143 / failed 1; cross-checked by both 50, disagreeing 0.
-- All files (incl. fuzz + replays): 786; schema_ok 784; replay_ok 562 (headless 462, gui 149); replay failed 1; awaiting replay 212; quarantined 3.
+- Player runs: 569 files in manifest; schema_ok 569, schema invalid 0; replay_ok 557, replay failed 1, awaiting replay 3, open/unended 8; quarantined 1; not yet in manifest 0.
+- Player-run replay verdicts by host: headless ok 463 / failed 1; gui (live) ok 143 / failed 1; cross-checked by both 50, disagreeing 0.
+- All files (incl. fuzz + replays): 787; schema_ok 785; replay_ok 563 (headless 463, gui 149); replay failed 1; awaiting replay 212; quarantined 3.
 
 Quarantined player runs:
 
@@ -153,14 +153,15 @@ Quarantined player runs:
 | port-7807 | 1 | 1 | 3822 |
 | ? | 0 | 0 | 60 |
 | CliSwarm | 0 | 0 | 107 |
-| codex-7801-r27 | 0 | 0 | 72 |
+| codex-7801-r27 | 0 | 0 | 101 |
 | codex-7802-r37 | 0 | 0 | 1 |
-| codex-7803-r47 | 0 | 0 | 50 |
-| codex-7804-r45 | 0 | 0 | 56 |
-| codex-7805-r46 | 0 | 0 | 43 |
-| codex-7810-r52 | 0 | 0 | 44 |
-| fable-7806-r45 | 0 | 0 | 86 |
-| fable-7807-r52 | 0 | 0 | 107 |
+| codex-7803-r47 | 0 | 0 | 54 |
+| codex-7803-r48 | 0 | 0 | 22 |
+| codex-7804-r45 | 0 | 0 | 89 |
+| codex-7805-r46 | 0 | 0 | 59 |
+| codex-7810-r52 | 0 | 0 | 85 |
+| fable-7806-r45 | 0 | 0 | 100 |
+| fable-7807-r52 | 0 | 0 | 123 |
 | port-7801 | 0 | 0 | 2142 |
 | port-7806 | 0 | 0 | 3460 |
 | port-7808 | 0 | 0 | 1413 |
