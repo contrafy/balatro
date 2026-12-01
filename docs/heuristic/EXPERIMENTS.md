@@ -88,5 +88,10 @@ the recorded bench fingerprint (`2a107aff2c9aacad`) nor the recorded policy-code
 | Fitness | 6.16 | 1.90 |
 | Wall seconds/run | 15.00 | 0.11 |
 
+Paired differences (default policy minus legacy; 95% bootstrap CI): ante **+1.289** [0.895, 1.684],
+actual clears **+4.395** [3.237, 5.605], and fitness **+4.264** [3.055, 5.481]. The default policy peaked
+at ante 5. Its observed throughput on this slice was 240 runs per wall-hour, with 98% of wall time
+spent in the policy (510.1 of 570.1 seconds in `SELECTING_HAND`).
+
 This is a descriptive prefix, not the planned comparison, a promotion test, or evidence that the
 published policy achieves these numbers. No promotion seed block was run.

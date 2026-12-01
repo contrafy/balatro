@@ -42,11 +42,16 @@ paired test on a fresh promotion seed block (fitness mean difference > 0, sign t
   `compare` (paired statistics of two result files), `seeds` (print + check a block).
 - `python/tests/test_policy_bench.py`: seed disjointness and reservation checks, exact sign test, paired effect,
   skip-is-not-a-clear, failure accounting, reproducibility and resume on the real engine.
+- `python/balatro_env/policy/optimize.py`: bounded hill-climb implementation. No optimizer result was
+  verified overnight.
 - `docs/heuristic/EXPERIMENTS.md` and `experiments.jsonl`: methods and aggregate results. Raw per-run rows
   are local only.
 
 ## Verification
 
+- The current worktree passed 16 tests across `tests/test_policy.py` and `tests/test_policy_bench.py`,
+  including real headless runs, seed checks, and optimizer mutation bounds. This verifies the current
+  source, not the historical E2 measurement.
 - Clear counting: on all 979 completed baseline runs the harness's clear count equals the game's round counter
   minus one (0 mismatches).
 - Seed hygiene: 1000 `B` seeds checked against the 500 held-out seeds, `FUZZ*` and 937 seed tokens from the swarm
@@ -59,6 +64,7 @@ paired test on a fresh promotion seed block (fitness mean difference > 0, sign t
 
 ## Next steps
 
-1. Pin the source and default parameters, then complete a reproducible paired comparison on the `B` block.
-2. If measured throughput supports it, tune on rotating `T` seed blocks and test promotion on a fresh
-   `P` block. Keep the 500 held-out seeds out of optimization and selection.
+1. Pin the source and default parameters, then complete a reproducible paired v1 comparison on the `B` block.
+2. Run a paired ablation of bounded discard sample counts first; hand decisions consumed about 90% of E2 wall time.
+3. If measured throughput supports it, tune on rotating `T` seed blocks and test promotion on a fresh `P` block.
+   Keep the 500 held-out seeds out of optimization and selection.
