@@ -1,8 +1,7 @@
 # Programmatic Gold-Stake policy: benchmark harness and status
 
-Draft PR body. Scope: a no-LLM policy for Black Deck / Gold Stake measured on the headless engine, the paired-seed
-harness that measures it, and the experiment log. Plan: `docs/heuristic/PLAN.md`. No Gold win has been observed
-by any programmatic policy so far.
+Scope: a programmatic Black Deck Gold Stake policy, its paired-seed harness, and the experiment log.
+No programmatic Gold win was observed. No challenger was promoted.
 
 ## Headline numbers
 
@@ -13,19 +12,26 @@ by any programmatic policy so far.
 Clears are blinds beaten by playing; skipped blinds are never counted. Details, commands, versions and seeds:
 `docs/heuristic/EXPERIMENTS.md`.
 
+The challenger run stopped after **38 of 100** planned baseline-seed games when an integer round value
+crashed the swarm scheduler's result parser and its cleanup stopped the research workers. Those 38 games
+all completed; the provisional comparison had 0 wins on either side. The on-disk benchmark and policy
+fingerprints differ from the recorded run, so the comparison does not verify the published source
+snapshot or support promotion. See [EXPERIMENTS.md](EXPERIMENTS.md) for the aggregate and provenance.
+
+The engineer's separate 10-seed v1 smoke reached mean ante 2.90. Smoke seeds are not a paired benchmark.
+
 ## Champion
 
 None promoted. The reference is the legacy `strategy.py` autopilot (E1). A challenger replaces it only after a
 paired test on a fresh promotion seed block (fitness mean difference > 0, sign test p < 0.05).
 
-## Throughput and night budget (measured 2026-11-30 23:51 CST)
+## Legacy baseline throughput
 
 - Engine with the legacy policy: 126 steps/s, 0.13 s/run (runs end at ante 1.3 on average, 16 steps), policy 8%
   of wall time. CPU time equals wall time (one busy core).
 - Cost of a run is policy-dependent: the engine alone needs about 8 ms per decision, so a run that reaches the
   ante-8 boss (roughly 300-500 decisions) costs 3-4 s before any policy time.
-- Window left tonight after the baseline: about 2 h 20 min of one worker (8,400 s). Runs affordable =
-  8,400 s / (s per run): 1 s -> 8,400; 5 s -> 1,680; 30 s -> 280.
+- These runs usually ended early. Do not extrapolate their throughput to the challenger.
 - Paired design: with n paired seeds the detectable mean fitness difference (80% power, two-sided 5%) is about
   2.8 x sd(diff) / sqrt(n). With the baseline's unpaired sd of 1.95 as a pessimistic sd(diff): n=100 -> 0.55
   blinds, n=400 -> 0.27, n=1000 -> 0.17.
@@ -36,7 +42,8 @@ paired test on a fresh promotion seed block (fitness mean difference > 0, sign t
   `compare` (paired statistics of two result files), `seeds` (print + check a block).
 - `python/tests/test_policy_bench.py`: seed disjointness and reservation checks, exact sign test, paired effect,
   skip-is-not-a-clear, failure accounting, reproducibility and resume on the real engine.
-- `docs/heuristic/EXPERIMENTS.md`, `experiments.jsonl`, `results/*.jsonl`: the log and raw per-run rows.
+- `docs/heuristic/EXPERIMENTS.md` and `experiments.jsonl`: methods and aggregate results. Raw per-run rows
+  are local only.
 
 ## Verification
 
@@ -52,7 +59,6 @@ paired test on a fresh promotion seed block (fitness mean difference > 0, sign t
 
 ## Next steps
 
-1. Benchmark the engineer's `balatro_env.policy.Policy` with default params on `B` seeds 0-999 (paired with E1)
-   and measure its cost per run; that number sets the optimizer budget.
-2. If the budget supports it: paired hill-climb over the bounded params (`docs/heuristic/params/bounds.json`) on
-   rotated `T` seed blocks, then one promotion test on a fresh `P` block.
+1. Pin the source and default parameters, then complete a reproducible paired comparison on the `B` block.
+2. If measured throughput supports it, tune on rotating `T` seed blocks and test promotion on a fresh
+   `P` block. Keep the 500 held-out seeds out of optimization and selection.

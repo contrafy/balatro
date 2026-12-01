@@ -1,8 +1,8 @@
 # Heuristic policy: experiment log
 
 Every experiment, kept or rejected, in run order. Machine-readable twin: `experiments.jsonl` (appended by the
-harness); per-run rows: `results/<label>.jsonl` (header line = policy, params, seeds, seed check, versions,
-command).
+harness). Local-only per-run rows are written under `results/<label>.jsonl`; their header records policy,
+params, seeds, seed check, versions and command.
 
 ## Protocol
 
@@ -47,8 +47,9 @@ One manual engine probe played 1 step of `HRB11111` before the scheme existed (n
 `$PY -m balatro_env.policy.bench run --policy strategy --role B --start 0 --n 1000 --label baseline-strategy-B0-1000 --swarm-data C:/Users/contrafy/git/balatro/data`
 
 Policy: `balatro_env.strategy.decide` behind the `Policy` contract (`bench.StrategyBaseline`), unmodified.
-bridge_sha 314913d147b7856d, code_sha 8588a91d577688a9, bench_sha 3108c2e7ee3d3acb. Seed check: 937 swarm seed
-tokens scanned, 0 conflicts. Results: `results/baseline-strategy-B0-1000.jsonl`.
+Bridge fingerprint `314913d147b7856d`; benchmark fingerprint `3108c2e7ee3d3acb`. The local result
+header reports code fingerprint `8588a91d577688a9`; the aggregate log reports `2c581a85c1fb4cd0`.
+Seed check: 937 swarm seed tokens scanned, 0 conflicts.
 
 | metric | value |
 |---|---|
@@ -69,3 +70,23 @@ here (the new policy reads the raw obs); excluding those runs changes nothing (9
 
 Reading: the legacy autopilot is a floor, not a competitor. It buys the first affordable card, never skips, and
 discards by a fixed 70% rule; 49% of its runs die without a joker.
+
+## E2 interrupted default-policy benchmark (provisional)
+
+`$PY -m balatro_env.policy.bench run --role B --start 0 --n 100 --budget-s 1140 --label policy-v0-default-B0 --swarm-data C:/Users/contrafy/git/balatro/data`
+
+The supervisor exited early. The local result contains the first 38 of the 100 planned seeds, all with
+`status=ok`; all 38 match E1 by seed. The recorded defaults were implicit (`params: null`), and neither
+the recorded bench fingerprint (`2a107aff2c9aacad`) nor the recorded policy-code fingerprint
+(`ef4e6795c4495657`) matches the later published snapshot. Bridge fingerprint: `314913d147b7856d`.
+
+| mean over 38 matched seeds | default policy | legacy strategy |
+|---|---:|---:|
+| Gold wins | 0 | 0 |
+| Ante reached | 2.47 | 1.18 |
+| Actual blind clears | 5.68 | 1.29 |
+| Fitness | 6.16 | 1.90 |
+| Wall seconds/run | 15.00 | 0.11 |
+
+This is a descriptive prefix, not the planned comparison, a promotion test, or evidence that the
+published policy achieves these numbers. No promotion seed block was run.
