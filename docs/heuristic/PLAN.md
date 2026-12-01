@@ -3,8 +3,8 @@
 Goal: a programmatic (no-LLM) policy that wins Black Deck Gold Stake (stake 8), developed and measured on the
 headless engine (`docs/HEADLESS.md`), interpretable enough that we can say *why* a rule raises win rate.
 
-Baseline to beat (LLM swarm, 559 Gold runs to 2026-11-15, `docs/SWARM_STATUS.md`): 5 wins (~0.9%), Opus mean
-ante 4.05, Sonnet 3.67. Death profile and the 14 data-backed rules: `docs/GOLD_ANALYSIS.md`.
+Historical LLM swarm reference: 5 observed Gold wins; Opus mean ante 4.05, Sonnet 3.67 (`docs/SWARM_STATUS.md`).
+The machine-policy baseline will come from paired headless runs, not from this historical cohort.
 
 ## Principle: separate structure discovery from parameter optimization
 
@@ -17,8 +17,7 @@ ante 4.05, Sonnet 3.67. Death profile and the 14 data-backed rules: `docs/GOLD_A
 
 | decision | method | existing code to reuse |
 |---|---|---|
-| which cards to play | exhaustive enumeration + exact scoring | `solver.py` `RoundSolver.best_play/score` |
-| discards | Monte Carlo / keep-value over the public remaining deck | `solver.py` `keep_value` |
+| which cards to play | enumerate candidates; score with the existing evaluator, calibrating approximations | `solver.py` `RoundSolver.best_play/score` |
 | buy / pick (jokers, planets, packs, vouchers) | utility `U(a,s)` below | `shop_sim.py` (too slow for the inner loop at its 4-22 s budget: use a fast proxy, call it only where it pays) |
 | sell / reorder | marginal contribution (est with vs without) + opportunity cost | `cli.py` est / joker_share |
 | reroll | EV of a reroll vs interest and floor | GOLD_ANALYSIS rule 7 |
@@ -70,8 +69,8 @@ flowchart LR
   T -->|not| A[archive experiment + reason]
 ```
 
-Middle-ground warm start: fit the initial shop weights to the 559 recorded LLM Gold trajectories (chosen vs
-offered options, weighted by run depth) before any CMA-ES; it is cheap and gives the optimizer a sane start.
+Use historical game outcomes to propose features, not to imitate recorded decisions or fit model outputs.
+Run the first measured benchmark with a conventional baseline and public observations only.
 
 ## Roles (night of 2026-11-30)
 
