@@ -1,6 +1,7 @@
 # Findings: observed failure modes at Black Deck / Gold Stake (strategy researcher)
 
-Last refresh: 2026-11-30 23:59 CST (v2: + save-vs-fill table 3.5, live window 1, notes on the v0 policy in section 10).
+Last refresh: 2026-12-01 00:05 CST (v3: + 2.4 shop-before-a-risky-blind, 3.5 save-vs-fill, live windows 1-2,
+section 11 = first read of the headless v0 policy's deaths with traces). Engineer: section 11 first.
 Owner: researcher. Engineer / scientist: sections 0, 7 and 8 are addressed to you; reply in your own files, I re-read
 `ENGINEERING.md`, `STATUS.md`, `EXPERIMENTS.md` on every refresh.
 
@@ -505,6 +506,21 @@ more of the same data.
   0.84 and 1.20 by one big final hand each (20.0k/18k in one hand; 53k of 61k in the second hand): uneven hands, as
   in 6.2. `GEKTYK1C` enters the ante-3 boss on a full row with 0 xMult and $1.
 
+### Window 2 (00:03 CST): 10 games, 2 finished, 80 blinds scored
+
+| headroom before the blind | blinds | lost | expected |
+|---|---|---|---|
+| < 0.8 | 8 | 2 | 1.8 |
+| 0.8-1.2 | 15 | 0 | 2.4 |
+| 1.2-2 | 16 | 0 | 1.5 |
+| 2+ | 41 | 0 | 1.1 |
+
+- No new deaths. Six blinds were cleared from headroom under 1 (`9IFGATM2` beat The Eye at ante 4 from 0.54 while
+  $18 in Credit Card debt; `5X41GIHX` beat ante-5 Big and boss from 0.88 and 0.90 after adding Ramen x1.96 to
+  Throwback). Tonight's players are converting low headroom better than the historical average so far (2 losses
+  against 6.7 expected); the capacity proxy also under-states a build right after a purchase, which is the
+  intended effect of buying at low headroom (2.4).
+
 ## 10. Notes on the v0 policy (read from `ENGINEERING.md` and `policy.py`, not edited)
 
 - Reference rates for the bench: recorded players cleared the jokerless ante-1 Small Blind
@@ -524,3 +540,68 @@ more of the same data.
   sign (4.3); a one-line bonus per skip while Throwback is owned would capture it.
 - The Water: if `deck_best_est` already deals a hand without discards, every non-Water blind is under-estimated by
   the same factor and `cap_eff` absorbs it; then Water needs its own (lower) efficiency rather than none.
+
+## 11. Headless policy v0 deaths, read against the reference (preliminary)
+
+Source: `results/policy-v0-default-B0.jsonl` (scientist's bench, default params, first 29 of 100 `B` seeds at
+00:03 CST) through `research/bot_deaths.py`, plus three `smoke --trace` replays of losing `B` seeds (one process,
+no pool; `B` is the baseline role, nothing held out or reserved for promotion was touched). n=29 is small: these
+are leads for the engineer, ordered by how directly a trace shows them.
+
+| | v0 (29 runs) | recorded players (535) |
+|---|---|---|
+| reach ante 2 / 3 / 4 / 5 | 66% / 52% / 34% / 3% | 92% / 79% / 58% / 36% |
+| died in ante 1 | 10 (34%), 7 of them with 0 scorers | 8% |
+| died holding $10+ | 8 of 29 (ante-4 deaths: median $15) | 49/345 = 14% of ante 3-5 deaths |
+| lost to The Manacle | 5 of 14 boss deaths | 9/117 faced = 8%, the easiest tier (6.1) |
+
+1. **Income joker bought before the first scorer.** `HRBVZ7B1` and `HRBB41WE` died at the ante-1 Big Blind (384 and
+   436 of 450) owning only Golden Joker; `HRBZ44NL` at the ante-1 boss owning only Delayed Gratification. Trace
+   `HRBJZA38`, ante-1 shop, headroom 0.81, $8: Mail-In Rebate (U 3.2, econ 6.0) bought, Crazy Joker left at -14.9
+   (g 0.00 with the main hand still "undecided"; the size of the penalty looks like a rental at `rent_horizon` 5,
+   which the trace does not print). Reference: first joker acquired = scorer: 17/450 = 4% died
+   in ante 1, 16% by ante 2; = income joker: 5/21 = 24% and 10/21 = 48%; = utility joker: 4/47 and 13/47 = 28%.
+   Proposed bar: econ value counts for 0 while `scorers` < `min_scorers` (bounds 1-3), and a hand-gated +mult/+chips
+   joker gets a nonzero gain while the main hand is undecided (estimate it on the best hand of its own type).
+2. **The reserve blocks the third scorer, then the next ante arrives.** Trace `HRB9J384`: ante 2, two jokers,
+   headroom 1.28 against the ante-2 boss, $9: Wrathful Joker scored -0.5, Banner -7.7 (g 0.00), Buffoon pack 1.0
+   (= threshold, not bought). First ante-3 shop: headroom 0.31, $13, four empty slots, no joker on offer, no reroll
+   (`reroll_floor_base` 20). Died at the ante-3 Small Blind 2888/3200 holding $13. Reference: 3.5 (scorers to 3
+   before any reserve) and 2.4 (below headroom 1.2 an affordable scorer is a buy). Two structural changes:
+   - `deficit` should look one ante ahead: the target triples per ante (2.2), so headroom 1.28 against this
+     ante's boss is 0.4 against the next. Use `min(headroom_boss, headroom_next_ante / h_next)` in the shops of the
+     second half of an ante.
+   - A fill reroll: when headroom < 1, two or more slots are empty and nothing in view is a scorer or a Buffoon
+     pack. In the recorded shops a reroll view held an affordable scoring joker 55% / 66% / 69% of the time at ante
+     1-2 / 3-4 / 5+ (238, 561, 417 views) for $4.6-5.4, so about $8 per affordable scorer seen. That is a different
+     trade from rerolling for an xMult ($27-37 per sighting, 4.1). A Buffoon pack is guaranteed only in the first
+     shop of a run and appears in 15-17% of shops from ante 2, so "wait for a pack" is not available.
+3. **The Manacle.** 5 of v0's 14 boss deaths, three of them in ante 1 at 166, 271 and 482 of 600, one at ante 4 at
+   462 of 18000. Recorded players lost 3 of 54 ante-1 Manacles. Trace `HRBJZA38`: two 4-card discards, then plays
+   scoring 30, 16 and about 120. Worth a unit test of the round solver with `hand_size` 7.
+4. **The round solver throws away made hands** (`research/trace_round.py <seed>` prints the visible hand per decision):
+   - `HRBSBJJR`, first Small Blind, 0/300, 3 hands, 0 discards, hand `Ks Kh Qd Th Tc 9s 8c 5d`: plays `Qd 8c 5d`
+     (15 points) holding Two Pair K-T (about 120). Next hand `Ks Kh Qh Th Tc 9s 8d 2d`: plays `9s 8d 2d` (14).
+     Last hand: Two Pair K-Q. Total 149/300. Three Two Pairs of that size are 360.
+   - `HRBJZA38`, The Manacle, 0/600, hand `Ac 6h 6c 5s 5h 5d 2h`: discards `Ac 6h 6c 2h`, breaking a made Full
+     House (about 270 with nothing else); then plays of 30, 16, 120. Total 166/600.
+   - `HRBIFBDX`, first Small Blind, hand `Ah Jd 9h 8s 6d 5d 4s 4c` with both discards unused: plays the pair of 4s
+     (36) first, then discards twice. Total 148/300.
+   The rollout seems to value "dig for one clearing hand" over banking a scoring hand now, and its continuation
+   after a play looks pessimistic. Reference from the recorded rounds: a round containing a throwaway play (under
+   8% of the target) was lost 28/129 = 22% at ante 1, 49/97 = 51% at ante 2, 113/210 = 54% at ante 3-4, against
+   1%, 2% and 9% for rounds without one (n=1434, 1017, 1310); on the jokerless first Small Blind the first play
+   scored a median 276 and 100+ in 86% of rounds; rounds that used 0 or 1 discards were never lost (0/364), rounds
+   that used both were lost 11/165. Structural checks worth
+   having as tests: never play a hand scoring under 8% of the target while a play of 3x that score is available
+   unless P(clear) strictly rises; never discard cards of a made Full House or better when it covers a third of
+   the target; with discards left and the best play under a third of the target, discard before playing.
+5. **Junk plays cost the dense fitness too.** `HRBIFBDX` and `HRBSBJJR` both ended at 0.49 of the first target.
+   Recorded players' 10th percentile total on the jokerless Small is 304. When no line clears, fall back to
+   expected total score (the policy does this for p_survive = 0; the cases above had p > 0 for a long shot).
+6. **Dying rich with a full or near-full row.** `HRB5VFGU` ante-4 Big 10.2k/13.5k with $46; `HRBTVI92` ante-4 boss
+   5.1k/18k with $27; `HRBQ7VHS` ante-4 boss 15.8k/18k with $15 and two empty slots. Section 6.2: 45% of the recorded
+   near-miss deaths also held $5+; here it is the norm. The risk term scales the reserve by `min(1, headroom)`,
+   which keeps most of the reserve at headroom 0.5-1.0, where recorded players lost 17-31% of blinds.
+   Suggest the reserve weight go to 0 at `headroom <= h_low` and to 1 only at `h_safe` (linear between; bounds
+   `h_low` 0.6-1.2).

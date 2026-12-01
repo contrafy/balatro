@@ -1,0 +1,266 @@
+{
+ "hand_samples": {
+  "lo": 8,
+  "hi": 256,
+  "default": 32,
+  "doc": "Monte-Carlo draw orders per round-solver decision (solver.best_round_plan)"
+ },
+ "tarot_samples": {
+  "lo": 8,
+  "hi": 128,
+  "default": 24,
+  "doc": "samples per tarot plan in solver.consumable_options"
+ },
+ "tarot_margin": {
+  "lo": 0.0,
+  "hi": 0.3,
+  "default": 0.04,
+  "doc": "use a held hand tarot when its plan beats the best plain plan by this p_clear"
+ },
+ "w_gain": {
+  "lo": 0.0,
+  "hi": 120.0,
+  "default": 30.0,
+  "doc": "$ per e-fold of round score (G = log(1 + marginal round-est gain))"
+ },
+ "w_need": {
+  "lo": 0.0,
+  "hi": 6.0,
+  "default": 1.5,
+  "doc": "G multiplier per unit of headroom deficit (1 - headroom, clipped at 0)"
+ },
+ "w_scale": {
+  "lo": 0.0,
+  "hi": 40.0,
+  "default": 8.0,
+  "doc": "$ for a scaling joker (growth xMult / permanent growth), x remaining-run factor"
+ },
+ "w_syn": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 6.0,
+  "doc": "$ per unit of class/synergy score (cli.classify_joker score / 100)"
+ },
+ "w_econ": {
+  "lo": 0.0,
+  "hi": 3.0,
+  "default": 1.0,
+  "doc": "multiplier on economy-joker $/round x econ_horizon"
+ },
+ "econ_horizon": {
+  "lo": 1.0,
+  "hi": 20.0,
+  "default": 6.0,
+  "doc": "rounds of economy-joker income counted"
+ },
+ "interest_horizon": {
+  "lo": 0.0,
+  "hi": 8.0,
+  "default": 2.0,
+  "doc": "rounds of interest lost counted against a purchase"
+ },
+ "rent_horizon": {
+  "lo": 1.0,
+  "hi": 15.0,
+  "default": 5.0,
+  "doc": "rounds of rental rent ($3) counted against a rental joker"
+ },
+ "perish_factor": {
+  "lo": 0.0,
+  "hi": 1.0,
+  "default": 0.45,
+  "doc": "G/S/Y multiplier for a perishable joker (5 rounds)"
+ },
+ "eternal_penalty": {
+  "lo": 0.0,
+  "hi": 15.0,
+  "default": 2.0,
+  "doc": "$ penalty for an eternal joker (unsellable slot)"
+ },
+ "last_slot_cost": {
+  "lo": 0.0,
+  "hi": 20.0,
+  "default": 4.0,
+  "doc": "$ opportunity cost of filling the last free joker slot"
+ },
+ "w_risk": {
+  "lo": 0.0,
+  "hi": 4.0,
+  "default": 1.0,
+  "doc": "$ per $ the purchase leaves below the money reserve (x min(1, headroom): an under-scaled build ignores floors, GOLD_ANALYSIS rule 2)"
+ },
+ "reserve_base": {
+  "lo": 0.0,
+  "hi": 25.0,
+  "default": 8.0,
+  "doc": "money reserve from ante 2 (none at ante 1; GOLD_ANALYSIS rule 3)"
+ },
+ "reserve_per_ante": {
+  "lo": 0.0,
+  "hi": 6.0,
+  "default": 1.0,
+  "doc": "money reserve growth per ante after ante 2"
+ },
+ "w_xmult": {
+  "lo": 0.0,
+  "hi": 40.0,
+  "default": 10.0,
+  "doc": "$ for a reliable/growth xMult joker (cli._rg_x), x remaining-run factor"
+ },
+ "w_first": {
+  "lo": 0.0,
+  "hi": 60.0,
+  "default": 15.0,
+  "doc": "$ bonus for a scoring joker while no owned joker scores (FINDINGS 3.2)"
+ },
+ "w_fill": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 6.0,
+  "doc": "$ bonus for a joker with positive gain while jokers < target fill and headroom < h_safe (FINDINGS 5)"
+ },
+ "fill_base": {
+  "lo": 0.0,
+  "hi": 6.0,
+  "default": 2.0,
+  "doc": "target joker count at ante 1"
+ },
+ "fill_per_ante": {
+  "lo": 0.0,
+  "hi": 3.0,
+  "default": 1.5,
+  "doc": "target joker count growth per ante (capped at joker_slots)"
+ },
+ "h_safe": {
+  "lo": 1.0,
+  "hi": 5.0,
+  "default": 2.0,
+  "doc": "headroom above which the fill bonus is off"
+ },
+ "buy_threshold": {
+  "lo": -10.0,
+  "hi": 20.0,
+  "default": 1.0,
+  "doc": "buy when U exceeds this"
+ },
+ "sell_margin": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 4.0,
+  "doc": "swap (sell weakest owned, buy new) when U_new - U_owned exceeds this"
+ },
+ "cap_eff": {
+  "lo": 0.3,
+  "hi": 2.0,
+  "default": 0.75,
+  "doc": "round capacity in units of the deck's 75%-quantile best hand per hand (headroom)"
+ },
+ "max_rerolls": {
+  "lo": 0,
+  "hi": 8,
+  "default": 2,
+  "doc": "rerolls per shop"
+ },
+ "reroll_floor_base": {
+  "lo": 0.0,
+  "hi": 40.0,
+  "default": 20.0,
+  "doc": "money that must remain after a reroll at ante 1 (GOLD_ANALYSIS rule 7)"
+ },
+ "reroll_floor_per_ante": {
+  "lo": 0.0,
+  "hi": 8.0,
+  "default": 0.0,
+  "doc": "reroll floor growth per ante"
+ },
+ "planet_main": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 9.0,
+  "doc": "$ value of a planet for the main hand"
+ },
+ "planet_other": {
+  "lo": 0.0,
+  "hi": 15.0,
+  "default": 1.5,
+  "doc": "$ value of a planet for another hand"
+ },
+ "pack_buffoon": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 8.0,
+  "doc": "$ value of a Buffoon pack (normal size)"
+ },
+ "pack_celestial": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 6.0,
+  "doc": "$ value of a Celestial pack"
+ },
+ "pack_arcana": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 4.0,
+  "doc": "$ value of an Arcana pack"
+ },
+ "pack_standard": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 1.0,
+  "doc": "$ value of a Standard pack"
+ },
+ "pack_spectral": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 3.0,
+  "doc": "$ value of a Spectral pack"
+ },
+ "pack_size_mult": {
+  "lo": 1.0,
+  "hi": 2.5,
+  "default": 1.3,
+  "doc": "value multiplier of a Jumbo pack (Mega: squared)"
+ },
+ "pick_min": {
+  "lo": -5.0,
+  "hi": 15.0,
+  "default": 2.0,
+  "doc": "minimum $ value to take a tarot/spectral/standard pack card instead of skipping"
+ },
+ "w_voucher": {
+  "lo": 0.0,
+  "hi": 3.0,
+  "default": 1.0,
+  "doc": "multiplier on the voucher value table"
+ },
+ "skip_headroom": {
+  "lo": 1.0,
+  "hi": 10.0,
+  "default": 2.5,
+  "doc": "skip Small/Big only when headroom vs this ante's boss is at least this"
+ },
+ "skip_cost_small": {
+  "lo": 0.0,
+  "hi": 30.0,
+  "default": 5.0,
+  "doc": "$ cost of skipping the Small blind (lost shop, hand $, interest)"
+ },
+ "skip_cost_big": {
+  "lo": 0.0,
+  "hi": 40.0,
+  "default": 10.0,
+  "doc": "$ cost of skipping the Big blind"
+ },
+ "w_tag": {
+  "lo": 0.0,
+  "hi": 3.0,
+  "default": 1.0,
+  "doc": "multiplier on the tag value table"
+ },
+ "skip_max_ante": {
+  "lo": 1,
+  "hi": 8,
+  "default": 4,
+  "doc": "never skip a blind above this ante (GOLD_ANALYSIS rule 12)"
+ }
+}
