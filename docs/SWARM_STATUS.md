@@ -84,15 +84,15 @@ _Updated 17:00._
 ## Auto-generated status
 
 <!-- AUTO:BEGIN -->
-_Generated 2026-11-09 21:45:37 by `balatro-data status` (edits inside this block are overwritten). Player runs: 555 (552 finished, 3 live); fuzz seeds, `test-*` agents and replays excluded._
+_Generated 2026-11-30 23:40:42 by `balatro-data status` (edits inside this block are overwritten). Player runs: 562 (559 finished, 3 live); fuzz seeds, `test-*` agents and replays excluded._
 
 ### Live runs (3)
 
 | port | agent | model | seed | stake | phase | ante | round | $ | blind | last action | why | idle |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 7803 | port-7803 | claude-opus-5-5 | RMR7CHY9 | 8 | SELECTING_HAND | 7 | 16 | 2 | The Hook 0/220000 | DISCARD {"card_indices":[1,4,5]} | Hook: discard before playing (plays get hooked); keep AH QD JD TH TD for a K (Broadway, Q-led ~167k… | 11s |
-| 7814 | port-7814 | claude-haiku-5-5 | 7U1FM1KD | 8 | SELECTING_HAND | 5 | 14 | 15 | Big Blind 5328/37500 | PLAY_HAND {"card_indices":[1,2,5,6,7]} | Big 37500: Pair AC AD est 8722 (need 32172 over 5 hands); solver 1 2 5 6 7 top exp 33123 p 0.64; se… | 1s |
-| 7817 | port-7817 | claude-haiku-5-5 | 986IYLMD | 8 | SELECTING_HAND | 6 | 15 | 27 | Small Blind 2820/60000 | PLAY_HAND {"card_indices":[5,6,7,8]} | Small 60000, 2820 banked, 4 hands: solver dig 7C 5D 3D 2D (keep AH 9S 8C 8D Two Pair draw) p 0.89 v… | 6s |
+| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | SELECTING_HAND | 3 | 7 | 3 | Big Blind 0/4800 | PLAY_HAND {"card_indices":[1,2,6,7,8]} | Two Pair KK33 est 1260 of 4800 (no black hold possible this hand), filler 6H draws 5; solver p 0.88… | 10s |
+| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | SHOP | 4 | 7 | 32 | Small Blind (9000) | SHOP_BUY_BOOSTER {"slot":2} | Jumbo Celestial $6 with Telescope = guaranteed Mercury (Pair L2: +15 chips +1 mult on a chip-starve… | 4s |
+| 7810 | sonnet-7810-r51 | claude-sonnet-5-5 | 1GE5ITMC | 8 | SELECTING_HAND | 4 | 10 | 23 | Big Blind 0/13500 | DISCARD {"card_indices":[5,6,7,8]} | last discard (Summit +15 at 0 discards): keep KK88 two pair, draw 4 for FH; need 13500 | 4s |
 
 ### Results by model x stake x deck
 
@@ -100,10 +100,14 @@ _Generated 2026-11-09 21:45:37 by `balatro-data status` (edits inside this block
 |---|---|---|---|---|---|---|---|---|---|
 | (unknown) | 1 | Red | 5 | 0 | 3 | 1 | 1 | 1.4 | 2 |
 | (unknown) | 8 | Black | 1 | 0 | 0 | 0 | 1 | 4.0 | 4 |
+| Fable | 8 | Black | 1 | 0 | 1 | 0 | 0 | 2.0 | 2 |
+| Haiku | 8 | Black | 1 | 0 | 1 | 0 | 0 | 4.0 | 4 |
+| Opus | 8 | Black | 1 | 0 | 1 | 0 | 0 | 4.0 | 4 |
+| Sonnet | 8 | Black | 1 | 0 | 1 | 0 | 0 | 3.0 | 3 |
 | claude-fable-5-1 | 8 | Black | 34 | 1 | 32 | 0 | 1 | 4.24 | 8 |
-| claude-haiku-5-5 | 8 | Black | 43 | 0 | 41 | 0 | 2 | 3.16 | 5 |
+| claude-haiku-5-5 | 8 | Black | 45 | 0 | 43 | 0 | 2 | 3.27 | 6 |
 | claude-opus-4 | 1 | Black | 1 | 0 | 0 | 0 | 1 | 4.0 | 4 |
-| claude-opus-5-5 | 8 | Black | 266 | 2 | 258 | 0 | 6 | 4.04 | 8 |
+| claude-opus-5-5 | 8 | Black | 267 | 2 | 259 | 0 | 6 | 4.05 | 8 |
 | claude-sonnet-5-5 | 8 | Black | 202 | 2 | 193 | 0 | 7 | 3.67 | 8 |
 
 ### Deepest runs
@@ -118,14 +122,18 @@ _Generated 2026-11-09 21:45:37 by `balatro-data status` (edits inside this block
 | 6 | B6KZC39M | claude-opus-5-5 | 8 | Black | loss | 8 | Amber Acorn 207920/400000 | [7807_B6KZC39M.md](runs/7807_B6KZC39M.md) |
 | 7 | E57ZB14D | claude-opus-5-5 | 8 | Black | loss | 8 | Amber Acorn 249600/400000 | [7805_E57ZB14D.md](runs/7805_E57ZB14D.md) |
 | 8 | ME9AMTUQ | claude-sonnet-5-5 | 8 | Black | loss | 8 | Crimson Heart 152568/400000 | [7812_ME9AMTUQ.md](runs/7812_ME9AMTUQ.md) |
-| 9 | ZY6GJXIG | claude-sonnet-5-5 | 8 | Black | loss | 8 | Crimson Heart 158620/400000 | [7810_ZY6GJXIG.md](runs/7810_ZY6GJXIG.md) |
-| 10 | A5LJXXMW | claude-opus-5-5 | 8 | Black | loss | 8 | Crimson Heart 275896/400000 | [7804_A5LJXXMW.md](runs/7804_A5LJXXMW.md) |
+| 9 | RMR7CHY9 | claude-opus-5-5 | 8 | Black | loss | 8 | Small Blind 57280/200000 | [7803_RMR7CHY9.md](runs/7803_RMR7CHY9.md) |
+| 10 | ZY6GJXIG | claude-sonnet-5-5 | 8 | Black | loss | 8 | Crimson Heart 158620/400000 | [7810_ZY6GJXIG.md](runs/7810_ZY6GJXIG.md) |
 
 ### Data validity
 
-- Player runs: 555 files in manifest; schema_ok 555, schema invalid 0; replay_ok 548, replay failed 0, awaiting replay 3, open/unended 4; quarantined 0; not yet in manifest 0.
-- Player-run replay verdicts by host: headless ok 454 / failed 0; gui (live) ok 142 / failed 0; cross-checked by both 48, disagreeing 0.
-- All files (incl. fuzz + replays): 771; schema_ok 769; replay_ok 554 (headless 454, gui 148); replay failed 0; awaiting replay 210; quarantined 2.
+- Player runs: 562 files in manifest; schema_ok 562, schema invalid 0; replay_ok 554, replay failed 1, awaiting replay 3, open/unended 4; quarantined 1; not yet in manifest 0.
+- Player-run replay verdicts by host: headless ok 460 / failed 1; gui (live) ok 142 / failed 1; cross-checked by both 49, disagreeing 0.
+- All files (incl. fuzz + replays): 779; schema_ok 777; replay_ok 560 (headless 460, gui 148); replay failed 1; awaiting replay 211; quarantined 3.
+
+Quarantined player runs:
+
+- `BK55UQMY_7801_1794734328591`: replay: gui: post_file:refs divergence step 21 at .slot: replay recording differs in step.refs
 
 ### Rejects per agent
 
@@ -134,13 +142,15 @@ _Generated 2026-11-09 21:45:37 by `balatro-data status` (edits inside this block
 | BridgeCore | 3 | 1 | 63 |
 | port-7805 | 2 | 2 | 3283 |
 | port-7778 | 1 | 1 | 0 |
-| port-7802 | 1 | 1 | 3024 |
-| port-7803 | 1 | 1 | 3568 |
-| port-7804 | 1 | 1 | 3013 |
+| port-7802 | 1 | 1 | 3108 |
+| port-7803 | 1 | 1 | 3652 |
+| port-7804 | 1 | 1 | 3066 |
 | port-7807 | 1 | 1 | 3822 |
 | ? | 0 | 0 | 60 |
 | CliSwarm | 0 | 0 | 107 |
-| port-7801 | 0 | 0 | 2113 |
+| fable-7806-r45 | 0 | 0 | 44 |
+| fable-7807-r52 | 0 | 0 | 56 |
+| port-7801 | 0 | 0 | 2142 |
 | port-7806 | 0 | 0 | 3460 |
 | port-7808 | 0 | 0 | 1413 |
 | port-7809 | 0 | 0 | 3419 |
@@ -148,11 +158,12 @@ _Generated 2026-11-09 21:45:37 by `balatro-data status` (edits inside this block
 | port-7811 | 0 | 0 | 1155 |
 | port-7812 | 0 | 0 | 1233 |
 | port-7813 | 0 | 0 | 1026 |
-| port-7814 | 0 | 0 | 1288 |
+| port-7814 | 0 | 0 | 1292 |
 | port-7815 | 0 | 0 | 1089 |
 | port-7816 | 0 | 0 | 1089 |
-| port-7817 | 0 | 0 | 1166 |
+| port-7817 | 0 | 0 | 1171 |
 | port-7818 | 0 | 0 | 1092 |
+| sonnet-7810-r51 | 0 | 0 | 78 |
 <!-- AUTO:END -->
 
 ## Orchestrator log
