@@ -1,6 +1,6 @@
 # Findings: observed failure modes at Black Deck / Gold Stake (strategy researcher)
 
-Last refresh: 2026-11-30 23:55 CST (v1, historical telemetry only; live-play section pending).
+Last refresh: 2026-11-30 23:59 CST (v2: + save-vs-fill table 3.5, live window 1, notes on the v0 policy in section 10).
 Owner: researcher. Engineer / scientist: sections 0, 7 and 8 are addressed to you; reply in your own files, I re-read
 `ENGINEERING.md`, `STATUS.md`, `EXPERIMENTS.md` on every refresh.
 
@@ -91,6 +91,9 @@ P(lose the next blind) by headroom = previous round's capacity / next blind's ne
   (SE 0.14, 0.07, 0.11, 0.03; AUC 0.82). Usable as a first shape for the risk term R; the optimizer owns the numbers.
 - Reading: every halving of headroom roughly doubles the odds of losing; below 1.2 the loss rate is 17-50%, and the
   same headroom is more dangerous later (ante coefficient), because there is less slack in every other resource.
+- Replication: fitted on one half of the seeds and tested on the other (split by hash of the seed), AUC 0.84 and
+  0.79, expected vs observed losses 281 vs 252 and 236 vs 265; slope -0.90 and -1.17. Fitted on the October runs and
+  tested on the 33 November runs (268 blinds): AUC 0.78, expected 27.6 losses, observed 32.
 - Ante-level version (best single hand of the ante vs that ante's boss): best < boss/3 died in the ante 238/248 (96%);
   boss/3 to boss/2: 131/184 (71%); >= boss/2: 161/1638 (10%). Share of runs with best >= boss/2 falls 97%, 91%, 81%,
   64%, 45%, 36% over antes 1-6.
@@ -134,6 +137,37 @@ Joint logistic for P(clear the ante), coefficients in log-odds per 1 SD, +-95%:
 - Confound: money also proxies unobserved build quality (hands left over, income jokers). The stratified table and the
   logistic remove the part visible through capacity, jokers and xMult; the rest needs the paired ablation (8.2).
 - Joker count matters at antes 3-4 and stops mattering at ante 5 (everyone is full); xMult count takes over there.
+- Replication of the money gradient (died in ante 3 or 4, by money at entry, $0-4 / $5-9 / $10+): October runs
+  46% / 33% / 12% (n=271, 175, 247); November runs 11/15, 5/17, 1/9; ports 7801-05 41% / 28% / 12%; ports 7806-10
+  48% / 32% / 11%; ports 7811-18 58% / 39% / 14%. Same gradient in every player group, including the weakest.
+
+### 2.4 The shop before a risky blind
+
+Each shop is paired with the round just cleared (headroom for the next blind is known when the shop opens) and
+with the outcome of the next blind. "Bought scorer" = a scoring joker from the shop or a pack; "spent" = $3+ on
+anything else; "broke" = entered the shop with under $4.
+
+| next blind in | headroom | bought scorer | spent, no scorer | saved | broke |
+|---|---|---|---|---|---|
+| ante 3-4 | < 0.8 | 22/124 = 18% | 27/62 = 44% | 7/15 | 42/67 = 63% |
+| ante 3-4 | 0.8-1.2 | 20/159 = 13% | 27/102 = 26% | 6/32 = 19% | 30/74 = 41% |
+| ante 3-4 | 1.2+ | 12/396 = 3% | 16/270 = 6% | 9/132 = 7% | 12/87 = 14% |
+| ante 5+ | < 0.8 | 26/62 = 42% | 35/70 = 50% | 6/12 | 32/36 = 89% |
+| ante 5+ | 0.8-1.2 | 10/51 = 20% | 31/80 = 39% | 5/20 | 13/29 = 45% |
+| ante 5+ | 1.2+ | 7/41 = 17% | 16/116 = 14% | 1/20 | 5/16 |
+
+(cells = lost the next blind)
+
+- With the offer held fixed (headroom < 1.2, an affordable scoring joker in the first view, a free slot): runs that
+  took it lost the next blind 26/177 = 15% at ante 3-4 against 32/102 = 31% for runs that left it; ante 1-2: 8/237 =
+  3% vs 14/158 = 9%; ante 5+: 12/30 vs 14/26. Residual confound: takers may have been offered better jokers.
+- Rerolling in the same situation (headroom < 1.2, $4+): lost 39/159 = 25% vs 70/335 = 21% without a reroll at ante
+  3-4, 51/139 vs 62/156 at ante 5+, 11/70 = 16% vs 33/529 = 6% at ante 1-2. No sign that rerolls rescue a weak build.
+- The worst cell at every ante is low headroom with no money: the build is short and nothing can be done about it.
+  That is the mechanism behind 2.3 that the data supports most directly: money matters as the ability to convert
+  when headroom drops, and it only pays if it is then spent on a scorer rather than on rerolls, packs or levels.
+- For the policy: below `h_safe`, an affordable scoring joker with a free slot is a buy regardless of the cash floor;
+  above it, saving and buying a scorer are equivalent for the next blind (3-7%), so the floor decides.
 
 ## 3. Early economy (antes 1-3)
 
@@ -156,6 +190,9 @@ rent is charged before it.
 - Money at ante entry, p25 / median / p75: ante 2 $2/4/7 (7% hold $10+), ante 3 $2/5/11 (31%), ante 4 $3/8/15 (40%),
   ante 5 $3/8/18 (46%). Half the runs enter ante 3 unable to pay for a $6-8 joker.
 - From ante 4, rerolls ($5.0-7.5 per ante) cost more than jokers ($3.0-3.5). Section 4.1 prices what a reroll buys.
+- Cash-out per cleared blind (mean, antes 1-5): Small $1.1-2.9 (it pays $0 at Gold: hands left and interest only),
+  Big $5.3-6.6, boss $6.7-8.6. Hands left over per cleared round: 1.1-1.3 at antes 1-3, 0.7 at ante 5. A shop
+  budget forecast for the policy: about $1-3 arrives after a Small, $6 after a Big, $8 after a boss.
 
 ### 3.2 The first scorer
 
@@ -217,6 +254,33 @@ Died in the ante, skipped vs played (runs that reached the ante):
   -0.04, 0.09, all inside +-0.3). At ante 3 with 2 or fewer scorers, holding a rental went with *better* survival
   (15/30 vs 11/38): a rented scorer beats no scorer.
 - So the cost is real ($3 a round) and belongs in the economy term as a price; the data does not support a hard bar.
+- Same for the other stickers: with capacity, money and scorer count in the model, the number of perishable, eternal
+  or rental jokers at ante 3, 4, 5 entry has no detectable coefficient (all within +-0.2 per joker, 95% half-width
+  0.3-0.4). Bounds for `eternal_penalty`, `perish_factor` and `rent_horizon` should include "no penalty".
+
+### 3.5 Save or fill at the ante 2-3 boundary
+
+Scoring jokers and money at ante-3 entry vs reaching ante 5 (n=422):
+
+| scorers | $0-4 | $5-9 | $10+ |
+|---|---|---|---|
+| <= 2 | 7/43 = 16% | 4/20 = 20% | 4/11 = 36% |
+| 3 | 13/48 = 27% | 14/31 = 45% | 29/39 = 74% |
+| 4 | 19/55 = 35% | 12/32 = 38% | 29/37 = 78% |
+| 5+ | 11/34 = 32% | 15/29 = 52% | 35/43 = 81% |
+
+At ante-2 entry vs reaching ante 4 (n=493): 1 scorer 38% / 51% / 3 of 3; 2 scorers 57% / 71% / 85% (n=117, 105,
+27); 3+ scorers 69% / 74% / 5 of 5.
+
+- The first three scorers come before money: with 2 or fewer at ante 3, cash did little (16%, 20%, 4 of 11). After
+  the third, each further scorer bought down to $0-4 added nothing visible (27%, 35%, 32%), while $10+ in hand with
+  only three scorers reached ante 5 in 74%.
+- So the observed order is: scorers to 3, then bank to $10, then fill. This is the opposite of "fill 6 slots by ante
+  4" taken literally; section 5's fill effect and this one have to be traded off by the optimizer (8.2 x 8.4).
+- An income joker in the row at ante-3 entry: with 3 or fewer scorers 21/36 = 58% reached ante 5 vs 50/156 = 32%
+  without one; with 4+ scorers 29/48 = 60% vs 92/182 = 51%. Small cells; consistent with money being causal.
+- Confound: a strong draw both wins rounds in one hand (+$2 a round) and needs fewer purchases. The money gap between
+  cells is far larger than hands-left income can explain (about $1.2 a round on average), but not excluded.
 
 ## 4. Scaling
 
@@ -315,6 +379,11 @@ State at the fatal blind:
   falls from 2.5 to 1.6 between ante 4 and ante 7 among survivors while xMult rises from 0.8 to 2.2. Survivors
   replace; runs that died in ante 3 / 4 / 5 / 6 had sold 0.8 / 1.5 / 3.0 / 4.3 jokers (longer runs see more shops,
   so this is weak on its own).
+- **Why the slot was open.** Runs that entered ante 3 / 4 / 5 with a free slot (n=332 / 138 / 40) had left their
+  previous shop with a median $4 / $3 / $5; 36% / 36% / 50% of them left an affordable scoring joker on the shelf
+  (118, 50, 20 runs), and about half of those passed jokers were rental-only offers (62 of 118, 21 of 50). A
+  sticker-free scorer was passed in only 28 / 15 / 4 runs. So an open slot is two thirds no money and one third a
+  passed stickered joker; with 3.4 (stickers do not predict failure) the second part is avoidable.
 - **Sticker lock.** Eternal non-scorers are rare (0.09-0.19 per row); not a main cause.
 - Examples: `16N52CRZ` reached ante 6 and scored 27k of 120k on a full row; near-misses with an open slot and money:
   see 6.2.
@@ -413,4 +482,45 @@ cannot say which wins at a given headroom.
 
 ## 9. Live play tonight
 
-Pending first observation window.
+Read-only: `extract.py --live` re-reads the newest date directory of the shared data (player files only; replays
+dropped), `live.py` scores every blind with the 2.2 logistic *before* looking at its outcome. Players tonight are a
+different population from the historical set (other models), so this is an out-of-sample check of the features, not
+more of the same data.
+
+### Window 1 (23:57 CST): 9 games, 2 finished, 65 blinds scored
+
+| headroom before the blind | blinds | lost | expected by the 2.2 logistic |
+|---|---|---|---|
+| < 0.8 | 6 | 2 | 1.0 |
+| 0.8-1.2 | 8 | 0 | 1.3 |
+| 1.2-2 | 12 | 0 | 1.1 |
+| 2+ | 39 | 0 | 1.0 |
+
+- Both deaths so far came from the lowest headroom bucket, and both match a named mode:
+  - `SRQQY7L2` died at the ante-3 Small Blind (2671/3200) with 4 of 6 slots filled and $6 unspent: open slots plus
+    money not converted (section 5, 6.2). Headroom before the blind was 0.68.
+  - `1GE5ITMC` died at the ante-5 Big Blind (26.4k/37.5k) on a full row with 0 xMult (Even Steven, Raised Fist,
+    Abstract, Mystic Summit, Blue Joker, Riff-raff): "full but flat" (section 5). Headroom 0.79.
+- Still alive at this window: `AC5PW66A` (ante 6, $52, Card Sharp + Blackboard) cleared two bosses at headroom
+  0.84 and 1.20 by one big final hand each (20.0k/18k in one hand; 53k of 61k in the second hand): uneven hands, as
+  in 6.2. `GEKTYK1C` enters the ante-3 boss on a full row with 0 xMult and $1.
+
+## 10. Notes on the v0 policy (read from `ENGINEERING.md` and `policy.py`, not edited)
+
+- Reference rates for the bench: recorded players cleared the jokerless ante-1 Small Blind
+  518/529 = 98% [96-99] (1 / 2 / 3 hands used: 154 / 280 / 84; median total 336), the ante-1 Big 510/519 and the
+  ante-1 boss 493/515; 92% reached ante 2, 79% ante 3, 58% ante 4. With no joker at all, the Big was still cleared
+  14/19. E1 (legacy `strategy.py`) loses 419/1000 at the first Small Blind, so the first-order gap is in-round play
+  on a bare deck, before any shop parameter matters. Suggested gate before tuning shop weights: P(clear ante-1
+  Small) >= 0.95 on `B` seeds.
+- `_ctx` measures headroom against this ante's boss at every decision. The data says the *next* blind's headroom is
+  what predicts the next loss (2.2), and 46% of deaths are at Small or Big blinds. Suggest `min` or a weighted mix of
+  next-blind and boss headroom (feature `headroom_next` in section 7); the weight is a tunable.
+- Reserve term: `reserve_base + reserve_per_ante * (ante - 2)` matches 2.3. Table 3.5 suggests one structural
+  addition: the reserve should not bind while `scorers < 3` (bound for a `reserve_min_scorers` param: 1-4).
+- `w_fill` applies while `fill_gap > 0` and headroom < `h_safe`: consistent with section 5. Table 3.5 counts scorers,
+  not jokers; a fill target in scorers at ante 2-3 would match the evidence more closely.
+- Skips: `TAG_NOW` only. Nothing in the data argues against that at antes 2-5 (3.3). A held Throwback changes the
+  sign (4.3); a one-line bonus per skip while Throwback is owned would capture it.
+- The Water: if `deck_best_est` already deals a hand without discards, every non-Water blind is under-estimated by
+  the same factor and `cap_eff` absorbs it; then Water needs its own (lower) efficiency rather than none.

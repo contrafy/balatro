@@ -291,7 +291,13 @@ def main():
     data = Path(args.data); out = Path(args.out); out.parent.mkdir(parents=True, exist_ok=True)
     if args.live:
         dirs = sorted(p for p in (data / "trajectories").iterdir() if p.is_dir())
-        files = sorted(dirs[-1].glob("*.jsonl")) if dirs else []
+        # tonight's player games, finished or not; replays (manifest `replay_of`, replay port 7820) are dropped
+        replays = set()
+        for l in open(data / "manifest.jsonl", encoding="utf-8"):
+            m = json.loads(l)
+            if m.get("replay_of") or m.get("agent") == "replay": replays.add(m["run_key"])
+        files = [p for p in sorted(dirs[-1].glob("*.jsonl*")) if dirs
+                 and p.name.split(".jsonl")[0] not in replays and "_7820_" not in p.name] if dirs else []
         lout = out.with_name("live.jsonl")
         with open(lout, "w", encoding="utf-8") as w:
             for p in files:
