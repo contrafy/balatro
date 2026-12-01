@@ -84,15 +84,17 @@ _Updated 17:00._
 ## Auto-generated status
 
 <!-- AUTO:BEGIN -->
-_Generated 2026-11-30 23:40:42 by `balatro-data status` (edits inside this block are overwritten). Player runs: 562 (559 finished, 3 live); fuzz seeds, `test-*` agents and replays excluded._
+_Generated 2026-11-30 23:45:42 by `balatro-data status` (edits inside this block are overwritten). Player runs: 564 (559 finished, 5 live); fuzz seeds, `test-*` agents and replays excluded._
 
-### Live runs (3)
+### Live runs (5)
 
 | port | agent | model | seed | stake | phase | ante | round | $ | blind | last action | why | idle |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | SELECTING_HAND | 3 | 7 | 3 | Big Blind 0/4800 | PLAY_HAND {"card_indices":[1,2,6,7,8]} | Two Pair KK33 est 1260 of 4800 (no black hold possible this hand), filler 6H draws 5; solver p 0.88… | 10s |
-| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | SHOP | 4 | 7 | 32 | Small Blind (9000) | SHOP_BUY_BOOSTER {"slot":2} | Jumbo Celestial $6 with Telescope = guaranteed Mercury (Pair L2: +15 chips +1 mult on a chip-starve… | 4s |
-| 7810 | sonnet-7810-r51 | claude-sonnet-5-5 | 1GE5ITMC | 8 | SELECTING_HAND | 4 | 10 | 23 | Big Blind 0/13500 | DISCARD {"card_indices":[5,6,7,8]} | last discard (Summit +15 at 0 discards): keep KK88 two pair, draw 4 for FH; need 13500 | 4s |
+| 7801 | codex-7801-r27 | gpt-6.2-sol | H7LJ7JK7 | 8 | BLIND_SELECT | 1 | 0 | 4 | Small Blind (300) | SELECT_BLIND | Small Blind needs 300; Skip Tag adds no scoring | 8s |
+| 7802 | codex-7802-r37 | gpt-6.2-sol | WQPQVNYA | 8 | BLIND_SELECT | 1 | 0 | 4 | Small Blind (300) | SELECT_BLIND | Small Blind 300 and first shop | 1s |
+| 7806 | fable-7806-r45 | claude-fable-5-1 | AC5PW66A | 8 | BLIND_SELECT | 3 | 7 | -5 | The Mark (6400) | SELECT_BLIND | The Mark 6400 boss, cannot skip | 37s |
+| 7807 | fable-7807-r52 | claude-fable-5-1 | 5X41GIHX | 8 | SHOP | 4 | 9 | 20 | Big Blind (13500) | SHOP_REROLL | first reroll of the shop is the cheapest xMult view ($5); 0 xMult with ante 5 Big 37.5k vs ~30k rou… | 6s |
+| 7810 | sonnet-7810-r51 | claude-sonnet-5-5 | 1GE5ITMC | 8 | SHOP | 5 | 12 | 16 | Small Blind (25000) | SHOP_BUY_BOOSTER {"slot":2} | Spectral pack $4: Wraith (rare joker)/Aura/Black Hole chance, only xMult-shaped route in this shop;… | 4s |
 
 ### Results by model x stake x deck
 
@@ -127,9 +129,9 @@ _Generated 2026-11-30 23:40:42 by `balatro-data status` (edits inside this block
 
 ### Data validity
 
-- Player runs: 562 files in manifest; schema_ok 562, schema invalid 0; replay_ok 554, replay failed 1, awaiting replay 3, open/unended 4; quarantined 1; not yet in manifest 0.
+- Player runs: 564 files in manifest; schema_ok 564, schema invalid 0; replay_ok 554, replay failed 1, awaiting replay 3, open/unended 6; quarantined 1; not yet in manifest 0.
 - Player-run replay verdicts by host: headless ok 460 / failed 1; gui (live) ok 142 / failed 1; cross-checked by both 49, disagreeing 0.
-- All files (incl. fuzz + replays): 779; schema_ok 777; replay_ok 560 (headless 460, gui 148); replay failed 1; awaiting replay 211; quarantined 3.
+- All files (incl. fuzz + replays): 781; schema_ok 779; replay_ok 560 (headless 460, gui 148); replay failed 1; awaiting replay 211; quarantined 3.
 
 Quarantined player runs:
 
@@ -148,8 +150,10 @@ Quarantined player runs:
 | port-7807 | 1 | 1 | 3822 |
 | ? | 0 | 0 | 60 |
 | CliSwarm | 0 | 0 | 107 |
-| fable-7806-r45 | 0 | 0 | 44 |
-| fable-7807-r52 | 0 | 0 | 56 |
+| codex-7801-r27 | 0 | 0 | 1 |
+| codex-7802-r37 | 0 | 0 | 1 |
+| fable-7806-r45 | 0 | 0 | 61 |
+| fable-7807-r52 | 0 | 0 | 78 |
 | port-7801 | 0 | 0 | 2142 |
 | port-7806 | 0 | 0 | 3460 |
 | port-7808 | 0 | 0 | 1413 |
@@ -163,7 +167,7 @@ Quarantined player runs:
 | port-7816 | 0 | 0 | 1089 |
 | port-7817 | 0 | 0 | 1171 |
 | port-7818 | 0 | 0 | 1092 |
-| sonnet-7810-r51 | 0 | 0 | 78 |
+| sonnet-7810-r51 | 0 | 0 | 106 |
 <!-- AUTO:END -->
 
 ## Orchestrator log
